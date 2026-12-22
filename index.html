@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7b719">
 <title>Chinonso Cynthia Osuji, Data Scientist and NLP Researcher</title>
 <meta name="description" content="Chinonso Cynthia Osuji builds LLM agents and tests whether what they write is true to its source. PhD in NLP, first-author work at ACL and INLG. Based in Ontario, Canada.">
 <link rel="canonical" href="https://nonsocynthia.github.io/">
@@ -12,7 +11,6 @@
 <meta property="og:title" content="Chinonso Cynthia Osuji, Data Scientist and NLP Researcher">
 <meta property="og:description" content="I build LLM agents and test whether what they write is true to its source.">
 <meta property="og:url" content="https://nonsocynthia.github.io/">
-<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%23f7b719'/%3E%3Ctext x='50' y='100' font-size='72' font-family='Arial' font-weight='bold' fill='%232b1036'%3EChinonso Cynthia Osuji%3C/text%3E%3Ctext x='50' y='200' font-size='48' fill='%232b1036'%3EData Scientist %26 NLP Researcher%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7b719'/%3E%3Ccircle cx='9' cy='16' r='5' fill='%232b1036'/%3E%3Ccircle cx='23' cy='16' r='5' fill='%232b1036'/%3E%3Cpath d='M9 16h14' stroke='%232b1036' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +95,12 @@ section+section{border-top:1px solid var(--rule)}
 @media (max-width:680px){.flow{grid-template-columns:minmax(0,1fr);gap:22px 0}.flow .step{margin-right:0}.flow .step::before,.flow .step::after{height:22px}.flow .step::before{top:-22px}.flow .step::after{bottom:-22px}}
 
 /* Projects */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(28px,5vw,64px);background:var(--field);color:var(--field-ink);padding:clamp(22px,3.4vw,40px);margin-bottom:56px}
+.feature h3{font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1}
+.feature a{color:inherit}
+.feature p{margin:12px 0}
+.feature li+li{margin-top:12px;padding-top:12px;border-top:1px solid}
+@media (max-width:680px){.feature{grid-template-columns:minmax(0,1fr)}}
 .lead{max-width:62ch;font-size:1.15rem}
 .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px)}
 .work p{margin:10px 0 12px;max-width:58ch}
@@ -126,13 +130,13 @@ footer p{margin-top:18px;max-width:56ch}
 @media print{
   :root{color-scheme:light;--field:#fff;--field-ink:#000;--ink:#000;--soft:#333;--link:#000;--mark:#fff}
   @page{margin:12mm}.wrap{max-width:none;padding:0}
-  body{font-size:9.5pt;line-height:1.35}.job li+li,dl div+div{margin-top:3pt}.job li,dd,.work p{max-width:none}.work p{margin:3pt 0}.papers small{font-size:8.5pt}
+  body{font-size:9pt;line-height:1.3}.job li+li,dl div+div{margin-top:3pt}.job li,dd,.work p{max-width:none}.work p{margin:3pt 0}.papers small{font-size:8.5pt}
   nav,.facts,.hint,#wire,.flow,#print,#projects .lead{display:none!important}
   .trace,.cols{display:block;padding-bottom:10pt}
   .name{font-size:26pt;margin:0 0 8pt}.claim{font-size:11.5pt;line-height:1.4}.claim [data-f]{text-decoration:none}
   h2{font-size:14pt;margin-bottom:7pt}h3{font-size:11.5pt}
-  section{padding:8pt 0}.stack>*+*{margin-top:11pt}.lead{font-size:10pt;margin-bottom:9pt}.work{gap:10pt 22pt}
-  .papers li{padding:2.5pt 0}.reach{padding:2pt 0;gap:0 14pt}.reach a{padding:2pt 0}#background .stack{display:grid;grid-template-columns:1fr 1fr;gap:18pt}#background dl{margin:0}.job,.work li,.papers li,dl div{break-inside:avoid}
+  section{padding:6pt 0}.stack>*+*{margin-top:11pt}.lead{font-size:10pt;margin-bottom:9pt}.work{gap:10pt 22pt}
+  .feature{display:block;padding:0;margin:0 0 9pt;break-inside:avoid}.feature p{margin:3pt 0}.feature li+li{border:0;margin:2pt 0 0;padding:0}.papers li{padding:1.5pt 0}.job p.soft{margin:0 0 3pt}.reach{padding:2pt 0;gap:0 14pt}.reach a{padding:2pt 0}h2,h3{break-after:avoid}.feature h3{font-size:11.5pt}.job,.work li,.papers li,dl div{break-inside:avoid}
   footer{display:none}
 }
 </style>
@@ -142,7 +146,7 @@ footer p{margin-top:18px;max-width:56ch}
 <header class="hero">
   <div class="wrap">
     <nav aria-label="Sections">
-      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Publications</a><a href="#background">Tools and education</a><a href="#contact">Contact</a>
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Publications</a><a href="#tools">Tools</a><a href="#education">Education</a><a href="#contact">Contact</a>
     </nav>
     <h1 class="name">Chinonso Cynthia Osuji</h1>
     <div class="trace" id="trace">
@@ -180,7 +184,7 @@ footer p{margin-top:18px;max-width:56ch}
       <ul>
         <li>Evaluated how well an agentic RAG tool finds the right evidence in a medical record review system, using RAGAS reference-free metrics and LLM judges that score each page for relevance.</li>
         <li>Ran counterfactual ablations that change what the agent retrieves, to learn how much downstream review outcomes depend on it.</li>
-        <li>Built dense and hybrid retrievers as alternatives to keyword search and compared them on the same task.</li>
+        <li>Built dense and hybrid retrievers, plus an embedding-based re-ranking step, and compared them with keyword search on the same task.</li>
         <li>Tested the pages cited by human reviewers as a reference set, showed my manager why it was the weaker option, and based the final evaluation on the stronger method.</li>
       </ul>
     </article>
@@ -215,11 +219,20 @@ footer p{margin-top:18px;max-width:56ch}
     <div class="step"><strong>Surface realization</strong><span>Writes the text, in English or Irish.</span></div>
     <div class="wide"><strong>Guardrail</strong><span>Compares each result with the source for missing facts, invented facts, and poor flow, then reports to the orchestrator.</span></div>
   </div>
+  <article class="feature">
+    <div><h3>Tus Aite, explainable hospital triage</h3><p>A team entry to the TechIreland National AI Challenge 2026. It ranks synthetic patient referrals and shows clinicians the evidence for each position, so they can accept, reorder, or override the list.</p><a href="https://github.com/NonsoCynthia/Tus-Aite-TechIreland-Challenge">Tus-Aite-TechIreland-Challenge on GitHub</a></div>
+    <ul>
+      <li><b>Led the team</b>, helped shape the architecture, and reviewed teammates' code.</li>
+      <li>Built the <b>orchestrator agent</b> that runs the urgency, capacity, ranking, and explanation steps in order.</li>
+      <li>Built a clinician Q&amp;A assistant that <b>can explain a ranking but cannot change one</b>, with limits enforced in code.</li>
+      <li>Wrote the capacity scorer as tested rules, so the same input always gives the same score.</li>
+    </ul>
+  </article>
   <ul class="work">
-    <li><h3>Equity reports from financial data</h3><p>A LangGraph system that reads structured market data and writes monthly equity research reports in English and Brazilian Portuguese. It includes an evaluation suite with three LLM judges and a human annotation workbook.</p><a href="https://github.com/NonsoCynthia/Financial-D2T-Agent">Financial-D2T-Agent on GitHub</a></li>
-    <li><h3>Long documents in English and Irish</h3><p>The code and data for my ACL 2026 paper, with inputs of up to 199 facts per document. People and LLM judges agreed only weakly on quality, a warning for anyone who relies on automated evaluation alone.</p><a href="https://github.com/NonsoCynthia/D2T-Longer-Text-Agent-System">D2T-Longer-Text-Agent-System on GitHub</a></li>
-    <li><h3>Tus Aite, explainable hospital triage</h3><p>A team entry to the TechIreland National AI Challenge 2026 that ranks synthetic patient referrals and shows clinicians the evidence for each position. I supervised the project, helped shape the architecture, worked on the agents, and reviewed code.</p><a href="https://github.com/NonsoCynthia/Tus-Aite-TechIreland-Challenge">Tus-Aite-TechIreland-Challenge on GitHub</a></li>
-    <li><h3>A web-browsing agent as a service</h3><p>An LLM agent that answers questions by using a real browser. FastAPI takes the request, and Celery and Redis run the slow work in the background, so the caller can check back for the result.</p><a href="https://github.com/NonsoCynthia/Agent-Use-Cases">Agent-Use-Cases on GitHub</a></li>
+    <li><h3>Equity reports from financial data</h3><p>A LangGraph system that turns SEC filings and market data into <b>monthly equity research reports</b> in English and Brazilian Portuguese, tested with three LLM judges and a comparison of five system designs.</p><a href="https://github.com/NonsoCynthia/Financial-D2T-Agent">Financial-D2T-Agent on GitHub</a></li>
+    <li><h3>Long documents in English and Irish</h3><p>The code and data for my ACL 2026 paper, with inputs of up to 199 facts per document. <b>People and LLM judges agreed only weakly on quality</b>, a warning for anyone who relies on automated evaluation alone.</p><a href="https://github.com/NonsoCynthia/D2T-Longer-Text-Agent-System">D2T-Longer-Text-Agent-System on GitHub</a></li>
+    <li><h3>LLM Efficiency Challenge, first place</h3><p><b>Won the Huawei Ireland Tech Arena 2025</b> with Team Dynamo A. We built a question-answering pipeline under strict speed and cost limits, using quantization, batching, GPU profiling, and prompts tuned to each subject.</p></li>
+    <li><h3>A web-browsing agent as a service</h3><p>An LLM agent that answers questions by <b>using a real browser</b>. FastAPI takes the request, and Celery and Redis run the slow work in the background, so the caller can check back for the result.</p><a href="https://github.com/NonsoCynthia/Agent-Use-Cases">Agent-Use-Cases on GitHub</a></li>
   </ul>
 </div></section>
 
@@ -238,21 +251,23 @@ footer p{margin-top:18px;max-width:56ch}
   </ol>
 </div></section>
 
-<section id="background"><div class="wrap cols">
-  <h2>Tools and education</h2>
-  <div class="stack">
+<section id="tools"><div class="wrap cols">
+  <h2>Tools</h2>
     <dl>
       <div><dt>Building agents</dt><dd>Python, LangGraph, LangChain, OpenAI Agents SDK, FastMCP, FastAPI.</dd></div>
       <div><dt>Testing them</dt><dd>RAGAS, LLM-as-judge, human evaluation with inter-annotator agreement, ablation studies, Weights &amp; Biases.</dd></div>
       <div><dt>Training models</dt><dd>PyTorch, Hugging Face Transformers, PEFT and LoRA, scikit-learn. Fine-tuned Flan-T5, BART, and Llama 2 13B, plus an Irish-language model.</dd></div>
       <div><dt>Data and platforms</dt><dd>pandas, R, Databricks, Azure, Pinecone, Git, Slurm on GPU clusters.</dd></div>
     </dl>
+</div></section>
+
+<section id="education"><div class="wrap cols">
+  <h2>Education</h2>
     <dl>
       <div><dt>PhD in Computer Science, Natural Language Processing and Natural Language Generation</dt><dd>Dublin City University, 2022 to 2026</dd></div>
       <div><dt>MSc in Applied Mathematics and Physics, Neural Networks and Neural Computers</dt><dd>Moscow Institute of Physics and Technology, 2020 to 2022</dd></div>
       <div><dt>BEng in Electronic Engineering</dt><dd>University of Nigeria Nsukka</dd></div>
     </dl>
-  </div>
 </div></section>
 </main>
 
@@ -268,59 +283,57 @@ footer p{margin-top:18px;max-width:56ch}
   </div>
 </div></footer>
 
-<script defer>
+<script>
 {
 const box = document.getElementById('trace');
-const wire = document.getElementById('wire');
-if (!box || !wire) {
-  console.debug('Interactive facts unavailable');
-} else {
-  const [line, dotA, dotB] = wire.children;
-  let current = 'optum';
+const [line, dotA, dotB] = document.getElementById('wire').children;
+let current = 'optum';
 
-  function drawWire() {
-    const fromEl = box.querySelector(`.claim [data-f="${current}"]`);
-    const toEl = box.querySelector(`.facts [data-f="${current}"]`);
-    if (!fromEl || !toEl) return;
-
-    const from = fromEl.getClientRects();
-    if (!from.length) return;
-
-    const to = toEl.getBoundingClientRect();
-    const o = box.getBoundingClientRect();
-    const a = [...from].reduce((m, c) => c.right > m.right ? c : m);
-    const x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top;
-    const x2 = to.left - o.left, y2 = to.top + to.height / 2 - o.top;
-    const gutter = box.querySelector('.claim').getBoundingClientRect().right - o.left;
-    const yGap = a.bottom - o.top;
-    line.setAttribute('d', `M${x1} ${yGap} L${gutter} ${yGap} C${gutter + (x2 - gutter) * .6} ${yGap} ${gutter + (x2 - gutter) * .4} ${y2} ${x2} ${y2}`);
-    dotA.setAttribute('cx', x1); dotA.setAttribute('cy', yGap);
-    dotB.setAttribute('cx', x2); dotB.setAttribute('cy', y2);
-  }
-
-  function select(key) {
-    current = key;
-    for (const b of box.querySelectorAll('[data-f]')) {
-      const on = b.dataset.f === key;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on);
-    }
-    drawWire();
-  }
-
-  for (const type of ['click', 'mouseover', 'focusin'])
-    box.addEventListener(type, e => { const b = e.target.closest('[data-f]'); if (b) select(b.dataset.f); });
-
-  box.addEventListener('keydown', e => {
-    if (e.target.matches('.claim [data-f]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(e.target.dataset.f); }
-  });
-
-  new ResizeObserver(drawWire).observe(box);
-  document.fonts?.ready.then(drawWire);
-  select(current);
+// Draws the curve joining the selected phrase to its fact. For a phrase that wraps, starts from the line nearest the facts.
+function drawWire() {
+  const from = box.querySelector(`.claim [data-f=${current}]`).getClientRects();
+  const to = box.querySelector(`.facts [data-f=${current}]`).getBoundingClientRect();
+  const o = box.getBoundingClientRect();
+  const a = [...from].reduce((m, c) => c.right > m.right ? c : m);
+  const x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top;
+  const x2 = to.left - o.left, y2 = to.top + to.height / 2 - o.top;
+  // Leave the phrase through the gap below its line, so the curve does not cross other words
+  const gutter = box.querySelector('.claim').getBoundingClientRect().right - o.left;
+  const yGap = a.bottom - o.top;
+  line.setAttribute('d', `M${x1} ${yGap} L${gutter} ${yGap} C${gutter + (x2 - gutter) * .6} ${yGap} ${gutter + (x2 - gutter) * .4} ${y2} ${x2} ${y2}`);
+  dotA.setAttribute('cx', x1); dotA.setAttribute('cy', yGap);
+  dotB.setAttribute('cx', x2); dotB.setAttribute('cy', y2);
 }
 
-document.getElementById('print')?.addEventListener('click', () => window.print());
+// Highlights one phrase and its matching fact, then redraws the connecting curve.
+function select(key) {
+  current = key;
+  for (const b of box.querySelectorAll('[data-f]')) {
+    const on = b.dataset.f === key;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  }
+  drawWire();
+}
+
+// One listener per event covers every phrase and fact, for mouse, touch, and keyboard.
+for (const type of ['click', 'mouseover', 'focusin'])
+  box.addEventListener(type, e => { const b = e.target.closest('[data-f]'); if (b) select(b.dataset.f); });
+
+// Lets keyboard users activate a phrase with Enter or Space, as a native button would.
+box.addEventListener('keydown', e => {
+  if (e.target.matches('.claim [data-f]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(e.target.dataset.f); }
+});
+
+// Redraws the curve whenever the layout changes, including after the web fonts load.
+new ResizeObserver(drawWire).observe(box);
+document.fonts?.ready.then(drawWire);
+
+// Opens the browser's print dialog, where the page can be saved as a PDF resume.
+document.getElementById('print').addEventListener('click', () => window.print());
+
+select(current);
+}
 </script>
 </body>
 </html>
