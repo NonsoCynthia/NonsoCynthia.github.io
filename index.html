@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7b719">
 <title>Chinonso Cynthia Osuji, Data Scientist and NLP Researcher</title>
 <meta name="description" content="Chinonso Cynthia Osuji builds LLM agents and tests whether what they write is true to its source. PhD in NLP, first-author work at ACL and INLG. Based in Ontario, Canada.">
 <link rel="canonical" href="https://nonsocynthia.github.io/">
@@ -11,6 +12,7 @@
 <meta property="og:title" content="Chinonso Cynthia Osuji, Data Scientist and NLP Researcher">
 <meta property="og:description" content="I build LLM agents and test whether what they write is true to its source.">
 <meta property="og:url" content="https://nonsocynthia.github.io/">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%23f7b719'/%3E%3Ctext x='50' y='100' font-size='72' font-family='Arial' font-weight='bold' fill='%232b1036'%3EChinonso Cynthia Osuji%3C/text%3E%3Ctext x='50' y='200' font-size='48' fill='%232b1036'%3EData Scientist %26 NLP Researcher%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7b719'/%3E%3Ccircle cx='9' cy='16' r='5' fill='%232b1036'/%3E%3Ccircle cx='23' cy='16' r='5' fill='%232b1036'/%3E%3Cpath d='M9 16h14' stroke='%232b1036' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,57 +268,59 @@ footer p{margin-top:18px;max-width:56ch}
   </div>
 </div></footer>
 
-<script>
+<script defer>
 {
 const box = document.getElementById('trace');
-const [line, dotA, dotB] = document.getElementById('wire').children;
-let current = 'optum';
+const wire = document.getElementById('wire');
+if (!box || !wire) {
+  console.debug('Interactive facts unavailable');
+} else {
+  const [line, dotA, dotB] = wire.children;
+  let current = 'optum';
 
-// Draws the curve joining the selected phrase to its fact. For a phrase that wraps, starts from the line nearest the facts.
-function drawWire() {
-  const from = box.querySelector(`.claim [data-f=${current}]`).getClientRects();
-  const to = box.querySelector(`.facts [data-f=${current}]`).getBoundingClientRect();
-  const o = box.getBoundingClientRect();
-  const a = [...from].reduce((m, c) => c.right > m.right ? c : m);
-  const x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top;
-  const x2 = to.left - o.left, y2 = to.top + to.height / 2 - o.top;
-  // Leave the phrase through the gap below its line, so the curve does not cross other words
-  const gutter = box.querySelector('.claim').getBoundingClientRect().right - o.left;
-  const yGap = a.bottom - o.top;
-  line.setAttribute('d', `M${x1} ${yGap} L${gutter} ${yGap} C${gutter + (x2 - gutter) * .6} ${yGap} ${gutter + (x2 - gutter) * .4} ${y2} ${x2} ${y2}`);
-  dotA.setAttribute('cx', x1); dotA.setAttribute('cy', yGap);
-  dotB.setAttribute('cx', x2); dotB.setAttribute('cy', y2);
-}
+  function drawWire() {
+    const fromEl = box.querySelector(`.claim [data-f="${current}"]`);
+    const toEl = box.querySelector(`.facts [data-f="${current}"]`);
+    if (!fromEl || !toEl) return;
 
-// Highlights one phrase and its matching fact, then redraws the connecting curve.
-function select(key) {
-  current = key;
-  for (const b of box.querySelectorAll('[data-f]')) {
-    const on = b.dataset.f === key;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', on);
+    const from = fromEl.getClientRects();
+    if (!from.length) return;
+
+    const to = toEl.getBoundingClientRect();
+    const o = box.getBoundingClientRect();
+    const a = [...from].reduce((m, c) => c.right > m.right ? c : m);
+    const x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top;
+    const x2 = to.left - o.left, y2 = to.top + to.height / 2 - o.top;
+    const gutter = box.querySelector('.claim').getBoundingClientRect().right - o.left;
+    const yGap = a.bottom - o.top;
+    line.setAttribute('d', `M${x1} ${yGap} L${gutter} ${yGap} C${gutter + (x2 - gutter) * .6} ${yGap} ${gutter + (x2 - gutter) * .4} ${y2} ${x2} ${y2}`);
+    dotA.setAttribute('cx', x1); dotA.setAttribute('cy', yGap);
+    dotB.setAttribute('cx', x2); dotB.setAttribute('cy', y2);
   }
-  drawWire();
+
+  function select(key) {
+    current = key;
+    for (const b of box.querySelectorAll('[data-f]')) {
+      const on = b.dataset.f === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    }
+    drawWire();
+  }
+
+  for (const type of ['click', 'mouseover', 'focusin'])
+    box.addEventListener(type, e => { const b = e.target.closest('[data-f]'); if (b) select(b.dataset.f); });
+
+  box.addEventListener('keydown', e => {
+    if (e.target.matches('.claim [data-f]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(e.target.dataset.f); }
+  });
+
+  new ResizeObserver(drawWire).observe(box);
+  document.fonts?.ready.then(drawWire);
+  select(current);
 }
 
-// One listener per event covers every phrase and fact, for mouse, touch, and keyboard.
-for (const type of ['click', 'mouseover', 'focusin'])
-  box.addEventListener(type, e => { const b = e.target.closest('[data-f]'); if (b) select(b.dataset.f); });
-
-// Lets keyboard users activate a phrase with Enter or Space, as a native button would.
-box.addEventListener('keydown', e => {
-  if (e.target.matches('.claim [data-f]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(e.target.dataset.f); }
-});
-
-// Redraws the curve whenever the layout changes, including after the web fonts load.
-new ResizeObserver(drawWire).observe(box);
-document.fonts?.ready.then(drawWire);
-
-// Opens the browser's print dialog, where the page can be saved as a PDF resume.
-document.getElementById('print').addEventListener('click', () => window.print());
-
-select(current);
-}
+document.getElementById('print')?.addEventListener('click', () => window.print());
 </script>
 </body>
 </html>
