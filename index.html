@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cynthia Osuji, Data Scientist and NLP Researcher</title>
+<meta name="description" content="Cynthia Osuji builds LLM agents and tests whether what they write is true to its source. PhD in NLP, first-author work at ACL and INLG. Based in Ontario, Canada.">
+<link rel="canonical" href="https://nonsocynthia.github.io/">
+<!-- Open Graph tags control the preview shown when the link is shared on LinkedIn -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Cynthia Osuji, Data Scientist and NLP Researcher">
+<meta property="og:description" content="I build LLM agents and test whether what they write is true to its source.">
+<meta property="og:url" content="https://nonsocynthia.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7b719'/%3E%3Ccircle cx='9' cy='16' r='5' fill='%232b1036'/%3E%3Ccircle cx='23' cy='16' r='5' fill='%232b1036'/%3E%3Cpath d='M9 16h14' stroke='%232b1036' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<!-- Structured data helps search engines connect this page to the published papers -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Cynthia Osuji","alternateName":"Chinonso Cynthia Osuji","url":"https://nonsocynthia.github.io/","jobTitle":"Data Scientist","address":{"@type":"PostalAddress","addressRegion":"Ontario","addressCountry":"CA"},"alumniOf":["Dublin City University","Moscow Institute of Physics and Technology","University of Nigeria Nsukka"],"sameAs":["https://github.com/NonsoCynthia","https://www.linkedin.com/in/chinonsocynthiaosuji","https://scholar.google.com/citations?user=HPNl4-0AAAAJ","https://aclanthology.org/people/chinonso-cynthia-osuji"]}
+</script>
+<style>
+/* Colour tokens. Change the site's look from here. */
+:root{color-scheme:light dark;
+  --field:light-dark(#f7b719,#2b1036);   /* hero ground */
+  --field-ink:light-dark(#2b1036,#fff6e0);
+  --bg:light-dark(#fff,#1d0a25);
+  --ink:light-dark(#2b1036,#f6eef8);
+  --soft:light-dark(#655069,#c3b0c9);
+  --rule:light-dark(#dfd6e1,#4b3154);
+  --mark:light-dark(#fff,#f7b719);       /* highlighter in the hero */
+  --mark-ink:#2b1036;
+  --link:light-dark(#8a1452,#ffc94a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk","Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+h3{font-size:1.35rem;line-height:1.2}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Hero */
+.hero{background:var(--field);color:var(--field-ink)}
+.hero a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 26px;padding:14px 0}
+nav a{padding:10px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.name{font-size:clamp(3.1rem,10.5vw,8.2rem);letter-spacing:-.045em;line-height:.9;margin:clamp(20px,4vw,48px) 0 clamp(28px,4vw,52px)}
+.trace{position:relative;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(40px,8vw,112px);align-items:start;padding-bottom:36px}
+.claim{font:500 clamp(1.35rem,2.35vw,1.95rem)/1.42 "Familjen Grotesk","Trebuchet MS",sans-serif}
+.facts button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.claim [data-f]{cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;padding:.06em .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.claim .on,.facts .on{background:var(--mark);color:var(--mark-ink)}
+.facts button{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:4px 14px;width:100%;padding:11px 12px;min-height:44px;border-top:1px solid;font-size:1rem;line-height:1.35}
+.facts li:last-child button{border-bottom:1px solid}
+.facts b{font-weight:600}
+.hint{margin-top:26px;max-width:36em;font-size:1rem}
+#wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wire path{fill:none;stroke:var(--field-ink);stroke-width:2.5}
+#wire circle{fill:var(--field-ink)}
+.reach{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;border-top:1px solid;padding:14px 0 18px}
+.reach a{padding:9px 0}
+.reach p{margin-right:auto}
+@media (max-width:820px){.trace{grid-template-columns:minmax(0,1fr);gap:28px}#wire{display:none}}
+@media (max-width:480px){.facts button{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* Shared section layout: heading in the left column, content in the right */
+section{padding:clamp(52px,8vw,96px) 0}
+section+section{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:28px clamp(28px,5vw,72px)}
+.stack>*+*{margin-top:44px}
+.job p.soft{margin:4px 0 12px}
+.job li{position:relative;padding-left:20px;max-width:68ch}
+.job li+li{margin-top:9px}
+.job li::before{content:"";position:absolute;left:0;top:.68em;width:9px;height:2px;background:currentColor}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* Agent workflow figure */
+.flow{margin:34px 0 60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 0}
+.flow>div{background:light-dark(#2b1036,#38194a);color:#fff;padding:18px 20px}
+.flow .wide{grid-column:1/-1;position:relative}
+.flow .step{background:var(--field-tint,light-dark(#fde7ae,#4d2f1d));color:var(--ink);position:relative;margin-right:26px}
+.flow .step:nth-child(4){margin-right:0}
+.flow .step::before{content:"";position:absolute;left:50%;top:-34px;height:34px;border-left:2px solid var(--ink)}
+.flow .step::after{content:"";position:absolute;left:50%;bottom:-34px;height:34px;border-left:2px solid var(--ink)}
+.flow strong{display:block;font:700 1.15rem/1.25 "Familjen Grotesk","Trebuchet MS",sans-serif}
+.flow span{font-size:.98rem;line-height:1.45;display:block;margin-top:4px}
+@media (max-width:680px){.flow{grid-template-columns:minmax(0,1fr);gap:22px 0}.flow .step{margin-right:0}.flow .step::before,.flow .step::after{height:22px}.flow .step::before{top:-22px}.flow .step::after{bottom:-22px}}
+
+/* Projects */
+.lead{max-width:62ch;font-size:1.15rem}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(28px,5vw,72px)}
+.work p{margin:10px 0 12px;max-width:58ch}
+@media (max-width:680px){.work{grid-template-columns:minmax(0,1fr)}}
+
+/* Publications, tools, education */
+.papers li{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:4px 20px;padding:16px 0;border-top:1px solid var(--rule)}
+.papers a{font-weight:600}
+.papers small{display:block;font-size:.95rem;color:var(--soft)}
+.papers small b{color:var(--ink);font-weight:600}
+@media (max-width:480px){.papers li{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0}
+dl div+div{margin-top:22px}
+dt{font-weight:700}
+dd{margin:2px 0 0;max-width:66ch}
+
+footer{background:var(--field);color:var(--field-ink);padding:clamp(48px,7vw,84px) 0}
+footer a{color:inherit}
+footer h2{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.02em;max-width:18ch}
+footer p{margin-top:18px;max-width:56ch}
+.mail{font:600 clamp(1.15rem,3.2vw,1.7rem)/1.3 "Familjen Grotesk","Trebuchet MS",sans-serif;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;margin-top:22px}
+.links a{padding:9px 0}
+#print{font:600 1rem Figtree,sans-serif;background:var(--field-ink);color:var(--field);border:0;padding:12px 20px;min-height:44px;cursor:pointer}
+
+/* Print turns the page into a plain resume, ready to save as PDF */
+@media print{
+  :root{color-scheme:light;--field:#fff;--field-ink:#000;--ink:#000;--soft:#333;--link:#000;--mark:#fff}
+  @page{margin:12mm}.wrap{max-width:none;padding:0}
+  body{font-size:9.5pt;line-height:1.35}.job li+li,dl div+div{margin-top:3pt}.job li,dd,.work p{max-width:none}.work p{margin:3pt 0}.papers small{font-size:8.5pt}
+  nav,.facts,.hint,#wire,.flow,#print,#projects .lead{display:none!important}
+  .trace,.cols{display:block;padding-bottom:10pt}
+  .name{font-size:26pt;margin:0 0 8pt}.claim{font-size:11.5pt;line-height:1.4}.claim [data-f]{text-decoration:none}
+  h2{font-size:14pt;margin-bottom:7pt}h3{font-size:11.5pt}
+  section{padding:8pt 0}.stack>*+*{margin-top:11pt}.lead{font-size:10pt;margin-bottom:9pt}.work{gap:10pt 22pt}
+  .papers li{padding:2.5pt 0}.reach{padding:2pt 0;gap:0 14pt}.reach a{padding:2pt 0}#background .stack{display:grid;grid-template-columns:1fr 1fr;gap:18pt}#background dl{margin:0}.job,.work li,.papers li,dl div{break-inside:avoid}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#papers">Publications</a><a href="#background">Tools and education</a><a href="#contact">Contact</a>
+    </nav>
+    <h1 class="name">Cynthia Osuji</h1>
+    <div class="trace" id="trace">
+      <!-- Each button's data-f matches one fact in the list beside it -->
+      <div>
+        <p class="claim">I build LLM agents and test whether what they write is true to its source. I hold a <span role="button" tabindex="0" data-f="phd">PhD in natural language processing</span> and most recently worked on <span role="button" tabindex="0" data-f="optum">measuring how well an AI agent finds evidence in medical records</span>. Before that I helped <span role="button" tabindex="0" data-f="aixplain">build an SDK for LLM agents</span>. My research is <span role="button" tabindex="0" data-f="acl">published at ACL</span>, and my team <span role="button" tabindex="0" data-f="huawei">won first place for making LLMs faster and cheaper to run</span>.</p>
+        <p class="hint">My research asks AI systems to back up every sentence with data, so this page does too. Pick a phrase to see the fact behind it.</p>
+      </div>
+      <ul class="facts" aria-label="The facts behind the introduction">
+        <li><button type="button" data-f="phd"><b>Doctorate</b><span>PhD in Computer Science, Dublin City University, 2026</span></button></li>
+        <li><button type="button" data-f="optum"><b>Data Scientist</b><span>Optum (UnitedHealth Group), Aug. to Oct. 2026</span></button></li>
+        <li><button type="button" data-f="aixplain"><b>Research Scientist</b><span>aiXplain, Dec. 2024 to June 2025</span></button></li>
+        <li><button type="button" data-f="acl"><b>First author</b><span>Findings of ACL 2026, multi-agent text generation in English and Irish</span></button></li>
+        <li><button type="button" data-f="huawei"><b>First place</b><span>Huawei Ireland Tech Arena 2025, LLM Efficiency Challenge, Team Dynamo A</span></button></li>
+      </ul>
+      <svg id="wire" aria-hidden="true"><path/><circle r="5"/><circle r="5"/></svg>
+    </div>
+    <div class="reach">
+      <p>Ontario, Canada. Open to data science and applied AI roles.</p>
+      <a href="mailto:chinonsocosuji@gmail.com">chinonsocosuji@gmail.com</a>
+      <a href="https://www.linkedin.com/in/chinonsocynthiaosuji">LinkedIn</a>
+      <a href="https://github.com/NonsoCynthia">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=HPNl4-0AAAAJ&amp;hl=en">Google Scholar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="experience"><div class="wrap cols">
+  <h2>Experience</h2>
+  <div class="stack">
+    <article class="job">
+      <h3>Data Scientist, Optum (UnitedHealth Group)</h3>
+      <p class="soft">Optum Ireland, Aug. 2026 to Oct. 2026</p>
+      <ul>
+        <li>Evaluated how well an agentic RAG tool finds the right evidence in a medical record review system, using RAGAS reference-free metrics and LLM judges that score each page for relevance.</li>
+        <li>Ran counterfactual ablations that change what the agent retrieves, to learn how much downstream review outcomes depend on it.</li>
+        <li>Built dense and hybrid retrievers as alternatives to keyword search and compared them on the same task.</li>
+        <li>Tested the pages cited by human reviewers as a reference set, showed my manager why it was the weaker option, and based the final evaluation on the stronger method.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <h3>Research Scientist, aiXplain</h3>
+      <p class="soft">USA, Dec. 2024 to June 2025</p>
+      <ul>
+        <li>Helped build and maintain the company's agentic SDK, debugging agent code and running regression tests on new changes with research, engineering, and product teams.</li>
+        <li>Replaced a sequential task list in the planning system with a task graph, so agents could respect dependencies and run independent tasks at the same time.</li>
+        <li>Benchmarked aiXplain's agents against CrewAI and AutoGen on math reasoning and code generation.</li>
+        <li>Built a retrieval step for a text-to-SQL benchmark that finds similar solved questions and gives them to the model as examples.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <h3>Graduate Teaching Assistant, Dublin City University</h3>
+      <p class="soft">Dublin, Ireland, Sept. 2023 to June 2026</p>
+      <ul>
+        <li>Planned and delivered lab sessions in computing and AI modules, helping students with Python, R, model training, and evaluation.</li>
+        <li>Marked quizzes and assignments, gave structured feedback, and kept course materials current.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead" style="margin-top:16px">Most of my work turns structured data into text people can trust. Instead of asking one model to do everything, I split the writing between agents that check each other. This is the design behind my INLG 2025 and ACL 2026 papers.</p>
+  <div class="flow" role="group" aria-label="How the agents work together">
+    <div class="wide"><strong>Orchestrator</strong><span>Reads the data, decides which agent works next, and sends work back when a check fails.</span></div>
+    <div class="step"><strong>Content ordering</strong><span>Decides what to say first.</span></div>
+    <div class="step"><strong>Text structuring</strong><span>Groups facts into sentences and paragraphs.</span></div>
+    <div class="step"><strong>Surface realization</strong><span>Writes the text, in English or Irish.</span></div>
+    <div class="wide"><strong>Guardrail</strong><span>Compares each result with the source for missing facts, invented facts, and poor flow, then reports to the orchestrator.</span></div>
+  </div>
+  <ul class="work">
+    <li><h3>Equity reports from financial data</h3><p>A LangGraph system that reads structured market data and writes monthly equity research reports in English and Brazilian Portuguese. It includes an evaluation suite with three LLM judges and a human annotation workbook.</p><a href="https://github.com/NonsoCynthia/Financial-D2T-Agent">Financial-D2T-Agent on GitHub</a></li>
+    <li><h3>Long documents in English and Irish</h3><p>The code and data for my ACL 2026 paper, with inputs of up to 199 facts per document. People and LLM judges agreed only weakly on quality, a warning for anyone who relies on automated evaluation alone.</p><a href="https://github.com/NonsoCynthia/D2T-Longer-Text-Agent-System">D2T-Longer-Text-Agent-System on GitHub</a></li>
+    <li><h3>Tus Aite, explainable hospital triage</h3><p>A team entry to the TechIreland National AI Challenge 2026 that ranks synthetic patient referrals and shows clinicians the evidence for each position. I supervised the project, helped shape the architecture, worked on the agents, and reviewed code.</p><a href="https://github.com/NonsoCynthia/Tus-Aite-TechIreland-Challenge">Tus-Aite-TechIreland-Challenge on GitHub</a></li>
+    <li><h3>A web-browsing agent as a service</h3><p>An LLM agent that answers questions by using a real browser. FastAPI takes the request, and Celery and Redis run the slow work in the background, so the caller can check back for the result.</p><a href="https://github.com/NonsoCynthia/Agent-Use-Cases">Agent-Use-Cases on GitHub</a></li>
+  </ul>
+</div></section>
+
+<section id="papers"><div class="wrap cols">
+  <div><h2>Publications</h2><p class="soft" style="margin-top:14px">Published as Chinonso Cynthia Osuji. First author on six of nine.</p></div>
+  <ol class="papers">
+    <li><span>ACL 2026, Findings</span><div><a href="https://aclanthology.org/2026.findings-acl.1712/">LLM Multi-Agent Systems for Long Triple Set Data-to-Text Generation</a><small><b>First author</b>, with ten co-authors</small></div></li>
+    <li><span>INLG 2025</span><div><a href="https://aclanthology.org/2025.inlg-main.33/">Are Multi-Agents the new Pipeline Architecture for Data-to-Text Systems?</a><small><b>First author</b>, with Timoney, Andrade, Castro Ferreira, Davis</small></div></li>
+    <li><span>INLG 2025</span><div><a href="https://aclanthology.org/2025.inlg-main.47/">Scaling Up Data-to-Text Generation to Longer Sequences: A New Dataset and Benchmark Results for Generation from Large Triple Sets</a><small><b>First author</b>, with Mille, O'Connell, Castro Ferreira, Belz, Davis</small></div></li>
+    <li><span>WMT 2025</span><div><a href="https://aclanthology.org/2025.wmt-1.64/">Long-context Reference-based MT Quality Estimation</a><small>Haq, <b>Osuji</b>, Castilho, Davis, Castro Ferreira</small></div></li>
+    <li><span>INLG 2025, GenChal</span><div><a href="https://aclanthology.org/2025.inlg-genchal.3/">DCU-ADAPT-modPB at the GEM'24 Data-to-Text Task: Analysis of Human Evaluation Results</a><small>Huidrom, <b>Osuji</b>, Adebayo, Castro Ferreira, Davis</small></div></li>
+    <li><span>INLG 2024</span><div><a href="https://aclanthology.org/2024.inlg-main.27/">Pipeline Neural Data-to-text with Large Language Models</a><small><b>First author</b>, with Timoney, Castro Ferreira, Davis</small></div></li>
+    <li><span>INLG 2024, GenChal</span><div><a href="https://aclanthology.org/2024.inlg-genchal.7/">DCU-ADAPT-modPB at the GEM'24 Data-to-Text Generation Task: Model Hybridisation for Pipeline Data-to-Text Natural Language Generation</a><small><b>First author</b>, with Huidrom, Adebayo, Castro Ferreira, Davis</small></div></li>
+    <li><span>Insights 2024</span><div><a href="https://aclanthology.org/2024.insights-1.10">Imaginary Numbers! Evaluating Numerical Referring Expressions by Neural End-to-End Surface Realization Systems</a><small>Cunha, <b>Osuji</b>, Campos, Timoney, Davis, Cozman, Pagano, Castro Ferreira</small></div></li>
+    <li><span>arXiv 2024</span><div><a href="https://arxiv.org/abs/2402.08496">A Systematic Review of Data-to-Text NLG</a><small><b>First author</b>, with Castro Ferreira, Davis</small></div></li>
+  </ol>
+</div></section>
+
+<section id="background"><div class="wrap cols">
+  <h2>Tools and education</h2>
+  <div class="stack">
+    <dl>
+      <div><dt>Building agents</dt><dd>Python, LangGraph, LangChain, OpenAI Agents SDK, FastMCP, FastAPI.</dd></div>
+      <div><dt>Testing them</dt><dd>RAGAS, LLM-as-judge, human evaluation with inter-annotator agreement, ablation studies, Weights &amp; Biases.</dd></div>
+      <div><dt>Training models</dt><dd>PyTorch, Hugging Face Transformers, PEFT and LoRA, scikit-learn. Fine-tuned Flan-T5, BART, and Llama 2 13B, plus an Irish-language model.</dd></div>
+      <div><dt>Data and platforms</dt><dd>pandas, R, Databricks, Azure, Pinecone, Git, Slurm on GPU clusters.</dd></div>
+    </dl>
+    <dl>
+      <div><dt>PhD in Computer Science, Natural Language Processing and Natural Language Generation</dt><dd>Dublin City University, 2022 to 2026</dd></div>
+      <div><dt>MSc in Applied Mathematics and Physics, Neural Networks and Neural Computers</dt><dd>Moscow Institute of Physics and Technology, 2020 to 2022</dd></div>
+      <div><dt>BEng in Electronic Engineering</dt><dd>University of Nigeria Nsukka</dd></div>
+    </dl>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <h2>Need an AI system people can check?</h2>
+  <p>I am looking for data science and applied AI roles in Ontario, Calgary, or remote, especially ones that involve agents. Email is the best way to reach me.</p>
+  <p><a class="mail" href="mailto:chinonsocosuji@gmail.com">chinonsocosuji@gmail.com</a></p>
+  <div class="links">
+    <button id="print" type="button">Print or save as PDF</button>
+    <a href="https://www.linkedin.com/in/chinonsocynthiaosuji">LinkedIn</a>
+    <a href="https://github.com/NonsoCynthia">GitHub</a>
+    <a href="https://scholar.google.com/citations?user=HPNl4-0AAAAJ&amp;hl=en">Google Scholar</a>
+  </div>
+</div></footer>
+
+<script>
+{
+const box = document.getElementById('trace');
+const [line, dotA, dotB] = document.getElementById('wire').children;
+let current = 'optum';
+
+// Draws the curve joining the selected phrase to its fact. For a phrase that wraps, starts from the line nearest the facts.
+function drawWire() {
+  const from = box.querySelector(`.claim [data-f=${current}]`).getClientRects();
+  const to = box.querySelector(`.facts [data-f=${current}]`).getBoundingClientRect();
+  const o = box.getBoundingClientRect();
+  const a = [...from].reduce((m, c) => c.right > m.right ? c : m);
+  const x1 = a.right - o.left, y1 = a.top + a.height / 2 - o.top;
+  const x2 = to.left - o.left, y2 = to.top + to.height / 2 - o.top;
+  // Leave the phrase through the gap below its line, so the curve does not cross other words
+  const gutter = box.querySelector('.claim').getBoundingClientRect().right - o.left;
+  const yGap = a.bottom - o.top;
+  line.setAttribute('d', `M${x1} ${yGap} L${gutter} ${yGap} C${gutter + (x2 - gutter) * .6} ${yGap} ${gutter + (x2 - gutter) * .4} ${y2} ${x2} ${y2}`);
+  dotA.setAttribute('cx', x1); dotA.setAttribute('cy', yGap);
+  dotB.setAttribute('cx', x2); dotB.setAttribute('cy', y2);
+}
+
+// Highlights one phrase and its matching fact, then redraws the connecting curve.
+function select(key) {
+  current = key;
+  for (const b of box.querySelectorAll('[data-f]')) {
+    const on = b.dataset.f === key;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  }
+  drawWire();
+}
+
+// One listener per event covers every phrase and fact, for mouse, touch, and keyboard.
+for (const type of ['click', 'mouseover', 'focusin'])
+  box.addEventListener(type, e => { const b = e.target.closest('[data-f]'); if (b) select(b.dataset.f); });
+
+// Lets keyboard users activate a phrase with Enter or Space, as a native button would.
+box.addEventListener('keydown', e => {
+  if (e.target.matches('.claim [data-f]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(e.target.dataset.f); }
+});
+
+// Redraws the curve whenever the layout changes, including after the web fonts load.
+new ResizeObserver(drawWire).observe(box);
+document.fonts?.ready.then(drawWire);
+
+// Opens the browser's print dialog, where the page can be saved as a PDF resume.
+document.getElementById('print').addEventListener('click', () => window.print());
+
+select(current);
+}
+</script>
+</body>
+</html>
